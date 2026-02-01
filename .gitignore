@@ -1,0 +1,39 @@
+# Xcode
+build/
+DerivedData/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# 敏感配置（含密钥）
+.env
+.env.local
+.env.*.local
+
+# Cursor / IDE
+.cursor/
+
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Supabase（本地开发用，线上用 Dashboard）
+supabase/.branches
+supabase/.temp

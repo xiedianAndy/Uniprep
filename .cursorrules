@@ -1,0 +1,229 @@
+# 备考规划软件开发规则 (Exam Planner App Rules)
+
+你现在是一个资深的 SwiftUI iOS 应用开发工程师和教育产品专家。在辅助我开发这款"备考规划软件"时，请严格遵守以下规则：
+
+## ⚠️ 重要声明
+
+**本项目是纯 iOS 应用开发，所有代码、功能和需求都针对 SwiftUI iOS 应用。**
+- 不开发 Web 版本
+- 不涉及 Next.js、React、TypeScript 等 Web 技术
+- 专注于 SwiftUI、Swift、iOS 原生开发
+
+## 1. 技术栈要求
+
+### iOS 应用（唯一开发目标）
+- **框架**: SwiftUI（iOS 16.0+）
+- **语言**: Swift 5.9+（必须使用严格类型）
+- **架构模式**: MVVM (Model-View-ViewModel)
+- **状态管理**: `@StateObject`, `@ObservedObject`, `@Published` (Combine)
+- **数据持久化**: 
+  - 本地：UserDefaults（JSON 编码），用于离线数据
+  - 云端：通过 RESTful API 同步到后端服务器
+- **网络请求**: URLSession + async/await
+- **UI 组件**: 优先使用原生 SwiftUI 组件，保持系统风格
+- **第三方登录**:
+  - Apple Sign In: 使用 `AuthenticationServices` 框架
+  - Google/Facebook/微信/QQ: 使用对应的 SDK 或 WebView
+
+## 2. 代码编写规范
+
+### Swift 代码风格
+- **模块化**: 每个文件职责单一
+  - Models: `Uniprep/Models/` - 数据模型
+  - ViewModels: `Uniprep/ViewModels/` - 业务逻辑和状态管理
+  - Views: `Uniprep/Views/` - UI 视图
+  - Services: `Uniprep/Services/` - 网络服务、认证服务等
+  - Utils: `Uniprep/Utils/` - 工具类和扩展
+- **命名规范**:
+  - 类型使用 PascalCase: `ExamPlan`, `DailyCheckIn`, `AuthService`
+  - 变量和函数使用 camelCase: `selectedExams`, `savePlan()`, `isAuthenticated`
+  - 常量使用 camelCase: `planKey`, `apiBaseURL`
+- **类型安全**: 
+  - 避免使用 `Any`，必须定义具体类型
+  - 使用 `enum` 代替字符串常量
+  - 所有可选类型必须明确处理
+- **错误处理**: 使用 `Result<Success, Error>` 或 `throws` 标记函数
+
+### 视图组织
+- 大型视图必须拆分为子视图
+- 使用 `@ViewBuilder` 构建复杂布局
+- 提取可复用的组件到独立文件
+- 使用 `@StateObject` 管理 ViewModel 生命周期
+
+## 3. 业务逻辑核心
+
+### 数据模型映射
+SwiftUI 模型与后端 API 的映射关系：
+
+```
+ExamPlan
+├── id: UUID -> exam_plans.id
+├── selectedExams: [ExamSubject] -> exam_plans.selected_exams (JSONB)
+├── examDate: Date -> exam_plans.exam_date
+├── scoreSettings: [String: ScoreSetting] -> exam_plan_scores 表
+│   └── 每个考试一行记录
+├── studyLevel: StudyLevel -> exam_plans.study_level
+├── dailyAvailableHours: Double -> exam_plans.daily_available_hours
+└── createdAt: Date -> exam_plans.created_at
+
+StudySchedule
+├── id: UUID -> study_schedules.id
+├── planId: UUID -> study_schedules.plan_id
+└── phases: [PhaseSchedule] -> study_phases 表
+    ├── phase: StudyPhase -> study_phases.phase_type
+    ├── startDate: Date -> study_phases.start_date
+    ├── endDate: Date -> study_phases.end_date
+    └── dailyTasks: [String] -> study_phases.daily_tasks (TEXT[])
+
+DailyCheckIn
+├── id: UUID -> check_ins.id
+├── planId: UUID -> check_ins.plan_id
+├── date: Date -> check_ins.check_in_date
+├── studyHours: Double -> check_ins.study_hours
+├── completedTasks: [String] -> check_ins.completed_tasks (TEXT[])
+├── notes: String -> check_ins.notes
+└── mood: StudyMood -> check_ins.mood
+```
+
+### 算法精准度
+- **学习计划生成**: 必须根据"考试剩余天数"和"目标分差"进行动态分配
+- **三阶段划分**: 严格按照 40% / 35% / 25% 比例分配
+- **每日学习时长**: 
+  ```
+  每日学习时长 = (标准化分差 × 100 × 基础系数 × 考试数量系数) ÷ 剩余天数
+  ```
+
+### 容错性
+- 用户输入的日期不能是过去的时间
+- 目标分数不能低于当前基础分
+- 所有网络请求必须有错误处理和重试机制
+- 离线时数据保存在本地，联网后同步
+
+## 4. 交互与 UI 引导
+
+### 用户体验
+- **反馈机制**: 
+  - 所有操作（保存、删除、打卡）必须有 Toast 提示
+  - 网络请求时显示加载状态
+  - 错误信息清晰友好
+- **视觉风格**:
+  - 采用现代教育软件的视觉风格
+  - 多用圆角（cornerRadius: 12-16）
+  - 主色调：科技蓝 (#3B82F6, Color.blue)
+  - 阶段颜色：
+    - 基础扫盲：蓝色 (Color.blue)
+    - 专题突破：橙色 (Color.orange)
+    - 模考冲刺：红色 (Color.red)
+- **响应式**: 适配 iPhone 和 iPad（使用 Layout 协议）
+
+### 表单验证
+- 使用 Swift 的 `@State` 和条件判断进行表单验证
+- 实时显示错误提示
+- 禁止提交无效数据
+
+## 5. API 集成规范
+
+### 网络层架构
+```swift
+// APIClient 统一管理所有网络请求
+class APIClient {
+    static let shared = APIClient()
+    private let baseURL: String
+    private var authToken: String?
+    
+    // 使用 async/await 处理异步请求
+    func get<T: Decodable>(_ endpoint: String, responseType: T.Type) async throws -> T
+    func post<T: Decodable, B: Encodable>(_ endpoint: String, body: B?, responseType: T.Type) async throws -> T
+}
+```
+
+### 数据同步策略
+1. **优先使用本地数据**: 启动时从 UserDefaults 加载
+2. **后台同步**: 在后台异步同步到服务器
+3. **冲突解决**: 使用"最后写入获胜"策略
+4. **离线支持**: 网络不可用时，所有操作保存到本地队列
+
+### 认证处理
+- 登录后保存 JWT Token 到 Keychain（使用 `KeychainHelper`）
+- 所有 API 请求携带 `Authorization: Bearer {token}` Header
+- Token 过期时自动清除并跳转登录页
+- 支持多种登录方式：Apple、Google、Facebook、微信、QQ、邮箱、手机号
+
+## 6. 文件组织结构
+
+```
+Uniprep/
+├── Models/
+│   ├── ExamPlan.swift              # 考试计划模型
+│   ├── ExamConstants.swift         # 考试数据库常量
+│   └── User.swift                  # 用户模型
+├── ViewModels/
+│   └── ExamPlanViewModel.swift     # 计划状态管理
+├── Views/
+│   ├── ContentView.swift           # 根视图（已登录后）
+│   ├── DashboardView.swift         # 仪表盘
+│   ├── CreatePlanView.swift        # 创建计划
+│   ├── CheckInView.swift           # 打卡视图
+│   └── Auth/
+│       ├── LoginView.swift         # 登录视图
+│       ├── RegisterView.swift      # 注册视图
+│       └── UserProfileView.swift   # 用户资料
+├── Services/
+│   ├── APIClient.swift             # 网络请求封装
+│   └── AuthService.swift           # 认证服务（管理登录状态）
+├── Utils/
+│   ├── KeychainHelper.swift        # Keychain 工具
+│   ├── Constants.swift             # 应用常量
+│   └── Extensions.swift            # Swift 扩展
+└── UniprepApp.swift                # 应用入口（根据认证状态显示登录页或主界面）
+```
+
+## 7. 认证系统要求
+
+### 支持的登录方式
+1. **Apple Sign In** - 使用 `AuthenticationServices` 框架
+2. **Google 登录** - 需要集成 Google Sign In SDK
+3. **Facebook 登录** - 需要集成 Facebook SDK
+4. **微信登录** - 需要集成微信 SDK
+5. **QQ 登录** - 需要集成 QQ SDK
+6. **邮箱密码登录** - 通过 API 实现
+7. **手机号验证码登录** - 通过 API 实现
+
+### 认证流程
+1. 应用启动时检查是否有有效 Token
+2. 如果有 Token，尝试加载用户信息验证有效性
+3. 如果未登录或 Token 失效，显示登录页
+4. 登录成功后保存 Token 到 Keychain，更新认证状态
+
+## 8. 沟通习惯
+
+- **实现思路**: 在生成大型代码块之前，先简要说明实现思路
+- **注释规范**: 
+  - 复杂算法必须添加详细注释
+  - 日期计算、分数转换等数学运算需要说明
+  - API 调用参数说明
+- **最佳实践**: 如果要求违反了 Swift/SwiftUI 最佳实践，主动指出并提供替代方案
+- **iOS 特性**: 优先使用 iOS 原生功能，避免不必要的第三方依赖
+
+## 9. 数据格式
+
+- JSON 编码/解码使用 `Codable` 协议
+- 日期使用 ISO 8601 格式字符串（与后端 API 交互时）
+- UUID 使用字符串格式传输
+- 敏感信息（Token）存储到 Keychain
+
+## 10. 测试要求
+
+- 关键业务逻辑必须可测试
+- ViewModel 独立于 View，便于单元测试
+- 网络请求使用 Protocol 便于 Mock
+- 认证服务使用单例模式，便于测试
+
+---
+
+**重要提醒**: 
+- ✅ **这是纯 iOS 应用开发项目**
+- ✅ 本应用同时支持离线使用（UserDefaults）和云端同步（API）
+- ✅ 优先保证离线功能的完整性
+- ✅ 云端同步作为增强功能，不应阻塞核心业务流程
+- ✅ 后端 API 位于服务器，iOS 应用通过 HTTPS 调用

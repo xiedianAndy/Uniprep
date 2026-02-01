@@ -6,13 +6,32 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A1C65C1F2F2DA6B400693EFB /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = A1C65C1E2F2DA6B400693EFB /* GoogleSignIn */; };
+		A1C65C212F2DA6B400693EFB /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = A1C65C202F2DA6B400693EFB /* GoogleSignInSwift */; };
+		A1E8F1D72F176A6400D7A8F7 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = A1E8F1A22F1767D700D7A8F7 /* Supabase */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		A1832A1E2F1679F800CA1A08 /* Uniprep.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Uniprep.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A1C65C232F2DA7EC00693EFB /* Exceptions for "Uniprep" folder in "Uniprep" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A1832A1D2F1679F800CA1A08 /* Uniprep */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A1832A202F1679F800CA1A08 /* Uniprep */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A1C65C232F2DA7EC00693EFB /* Exceptions for "Uniprep" folder in "Uniprep" target */,
+			);
 			path = Uniprep;
 			sourceTree = "<group>";
 		};
@@ -23,6 +42,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1C65C212F2DA6B400693EFB /* GoogleSignInSwift in Frameworks */,
+				A1E8F1D72F176A6400D7A8F7 /* Supabase in Frameworks */,
+				A1C65C1F2F2DA6B400693EFB /* GoogleSignIn in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +87,9 @@
 			);
 			name = Uniprep;
 			packageProductDependencies = (
+				A1E8F1A22F1767D700D7A8F7 /* Supabase */,
+				A1C65C1E2F2DA6B400693EFB /* GoogleSignIn */,
+				A1C65C202F2DA6B400693EFB /* GoogleSignInSwift */,
 			);
 			productName = Uniprep;
 			productReference = A1832A1E2F1679F800CA1A08 /* Uniprep.app */;
@@ -94,6 +119,10 @@
 			);
 			mainGroup = A1832A152F1679F800CA1A08;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A1E8F1A12F1767D700D7A8F7 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				A1C65C1D2F2DA6B400693EFB /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A1832A1F2F1679F800CA1A08 /* Products */;
 			projectDirPath = "";
@@ -254,6 +283,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Uniprep/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -264,7 +294,7 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.1;
@@ -298,6 +328,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Uniprep/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -308,7 +339,7 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.1;
@@ -351,6 +382,43 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A1C65C1D2F2DA6B400693EFB /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.1.0;
+			};
+		};
+		A1E8F1A12F1767D700D7A8F7 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase-community/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A1C65C1E2F2DA6B400693EFB /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1C65C1D2F2DA6B400693EFB /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		A1C65C202F2DA6B400693EFB /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1C65C1D2F2DA6B400693EFB /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
+		A1E8F1A22F1767D700D7A8F7 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1E8F1A12F1767D700D7A8F7 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A1832A162F1679F800CA1A08 /* Project object */;
 }
